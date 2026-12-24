@@ -93,3 +93,67 @@ $('test-form').addEventListener('submit', async (event) => {
   }
 });
 $('stop-btn').addEventListener('click', () => { stopRequested = true; });
+
+
+// Export konfigurasi dashboard ke tools load testing open-source terkait.
+function currentConfig() {
+  return {
+    targetUrl: $('targetUrl').value, method: $('method').value,
+    concurrency: Number($('concurrency').value), durationSeconds: Number($('durationSeconds').value),
+    requestsPerSecond: Number($('requestsPerSecond').value),
+  };
+}
+function downloadFile(name, content) {
+  const url = URL.createObjectURL(new Blob([content], { type: 'text/plain' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+}
+function exportReady(config) {
+  if (!config.targetUrl) { $('message').textContent = 'Isi URL target dulu sebelum export.'; return false; }
+  if (!$('ownershipConfirmed').checked) { $('message').textContent = 'Centang konfirmasi kepemilikan/izin dulu sebelum export.'; return false; }
+  return true;
+}
+$('export-k6-btn').addEventListener('click', () => {
+  const c = currentConfig(); if (!exportReady(c)) return;
+  downloadFile('rizxenn-k6-load-test.js', `import http from 'k6/http';
+import { check } from 'k6';
+export const options = {
+  scenarios: { rizxenn_load: {
+    executor: 'constant-arrival-rate', rate: ${c.requestsPerSecond}, timeUnit: '1s',
+    duration: '${c.durationSeconds}s', preAllocatedVUs: ${c.concurrency}, maxVUs: ${c.concurrency},
+  } },
+  thresholds: { http_req_failed: ['rate<0.05'], http_req_duration: ['p(95)<2000'] },
+};
+export default function () {
+  const response = http.request('${c.method}', ${JSON.stringify(c.targetUrl)});
+  check(response, { 'status bukan 5xx': (r) => r.status < 500 });
+}
+`);
+  $('message').textContent = 'Script k6 terunduh. Jalankan: k6 run rizxenn-k6-load-test.js';
+});
+$('export-locust-btn').addEventListener('click', () => {
+  const c = currentConfig(); if (!exportReady(c)) return;
+  const u = new URL(c.targetUrl);
+  downloadFile('locustfile.py', `from locust import HttpUser, between, task
+
+class RizxennUser(HttpUser):
+    host = ${JSON.stringify(u.origin)}
+    wait_time = between(0.1, 0.5)
+
+    @task
+    def load_target(self):
+        self.client.request('${c.method}', ${JSON.stringify(u.pathname + u.search)}, name='rizxenn-target')
+`);
+  $('message').textContent = `locustfile.py terunduh. Jalankan: locust -f locustfile.py --headless -u ${c.concurrency} -r 10 -t ${c.durationSeconds}s`;
+});
+$('copy-autocannon-btn').addEventListener('click', async () => {
+  const c = currentConfig(); if (!exportReady(c)) return;
+  const command = `npx autocannon -c ${c.concurrency} -d ${c.durationSeconds} -m ${c.method} ${c.targetUrl}`;
+  try {
+    await navigator.clipboard.writeText(command);
+    $('message').textContent = `Perintah autocannon tersalin: ${command}`;
+  } catch {
+    $('message').textContent = command;
+  }
+});

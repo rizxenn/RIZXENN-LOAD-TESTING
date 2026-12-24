@@ -39,3 +39,17 @@ Catatan: `rps_monitor.py` (Brutal Edition) belum memiliki batas atas RPS/worker/
 dan header kustom ikut tercetak di laporan. Jalankan hanya secara lokal,
 hanya ke server milik sendiri atau yang berizin, dan jangan bagikan laporan
 yang berisi header rahasia.
+
+
+## Integrasi tools load testing terkait
+
+- **Grafana k6** — script di `integrations/k6/load-test.js`, bisa dijalankan manual
+  lewat GitHub Actions (`.github/workflows/k6-load-test.yml`, workflow_dispatch)
+  atau dari dashboard lewat tombol **Export k6**. Cocok untuk tes besar di luar
+  batas serverless Vercel.
+- **Locust** — `integrations/locust/locustfile.py`, atau tombol **Export Locust**
+  di dashboard. Cocok untuk distributed worker Python.
+- **autocannon** — `integrations/autocannon/run.js`, atau tombol
+  **Salin autocannon** di dashboard untuk perintah `npx autocannon`.
+
+Semua integrasi hanya untuk server milik sendiri atau yang berizin untuk dites.
