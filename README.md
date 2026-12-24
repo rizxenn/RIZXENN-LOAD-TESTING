@@ -17,7 +17,7 @@ Struktur project:
 
 Deploy: impor repo ini ke Vercel, atau jalankan `vercel dev` dari folder ini.
 
-Batas keamanan bawaan: concurrency maks. 50, durasi maks. 60 detik, 100 request/detik,
+Batas keamanan bawaan: concurrency maks. 5.000, durasi maks. 60 detik, 100 request/detik,
 5.000 request per tes, target lokal/private diblokir, dan konfirmasi kepemilikan/izin wajib.
 
 ## Versi Python (RPS Monitor)

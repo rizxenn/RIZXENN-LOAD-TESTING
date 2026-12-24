@@ -1,7 +1,7 @@
 module.exports = {
   appName: 'RIZXENN LOAD TESTING',
   limits: {
-    maxConcurrency: 50,
+    maxConcurrency: 5000,
     maxDurationSeconds: 60,
     maxRequestsPerSecond: 100,
     maxTotalRequests: 5000,
