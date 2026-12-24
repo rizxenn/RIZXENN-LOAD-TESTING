@@ -10,7 +10,7 @@ Struktur project:
 
 - `index.html`, `history.html`, `settings.html` — halaman dashboard, riwayat, pengaturan
 - `assets/css/`, `assets/js/`, `assets/images/` — aset frontend
-- `api/` — serverless API: `health`, `start-test`, `stop-test`, `test-status`, `history`
+- `api/` — serverless API: `health`, `run-batch` (batch stateless 1 detik yang dipakai dashboard), `start-test`, `stop-test`, `test-status`, `history`
 - `lib/` — `load-engine`, `metrics`, `validator`, `limiter`, `database`
 - `config/settings.js` — batas keamanan dan nilai default
 - `package.json`, `vercel.json` — konfigurasi deploy Vercel
