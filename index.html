@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — RIZXENN Load Testing</title><link rel="icon" href="/assets/images/logo.svg">
+<link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/dashboard.css"><link rel="stylesheet" href="/assets/css/responsive.css"></head>
+<body><header class="topbar"><a class="brand" href="/"><img src="/assets/images/logo.svg" alt=""><span>RIZXENN <small>LOAD TESTING</small></span></a>
+<nav><a href="/">Dashboard</a><a href="/history">History</a><a href="/settings">Settings</a></nav></header><main class="container">
+<section class="hero"><p class="eyebrow">REAL LOAD</p><h1>Uji ketahanan server,<br>dengan beban yang terkendali.</h1>
+<p class="muted">Atur target, concurrency, durasi, dan request per detik. Pantau latency, success rate, status code, dan throughput secara langsung.</p></section>
+<section class="grid"><form id="test-form" class="card">
+<label>URL target<input id="targetUrl" type="url" required placeholder="https://server-anda.example/health"></label>
+<div class="row"><label>Method<select id="method"><option>GET</option><option>HEAD</option></select></label>
+<label>Concurrency<input id="concurrency" type="number" min="1" max="50" value="10"></label></div>
+<div class="row"><label>Durasi (detik)<input id="durationSeconds" type="number" min="1" max="60" value="15"></label>
+<label>Request / detik<input id="requestsPerSecond" type="number" min="1" max="100" value="20"></label></div>
+<label class="check"><input id="ownershipConfirmed" type="checkbox"> Saya pemilik server ini atau punya izin tertulis untuk mengetesnya.</label>
+<div class="actions"><button id="start-btn" type="submit">Mulai Tes</button><button id="stop-btn" type="button" class="secondary" disabled>Stop</button></div>
+<p id="message" class="message" role="status"></p></form>
+<section class="card"><div class="card-head"><h2>Hasil Live</h2><span id="status" class="badge">idle</span></div>
+<div class="stats">
+<div><span>Total</span><strong id="stat-total">0</strong></div><div><span>Success rate</span><strong id="stat-success">0%</strong></div>
+<div><span>Req/detik</span><strong id="stat-rps">0</strong></div><div><span>Avg latency</span><strong id="stat-avg">0 ms</strong></div>
+<div><span>p95</span><strong id="stat-p95">0 ms</strong></div><div><span>Gagal</span><strong id="stat-failed">0</strong></div></div>
+<canvas id="chart" width="720" height="260" aria-label="Grafik request dan latency"></canvas>
+<pre id="details">Belum ada tes berjalan.</pre></section></section></main><footer>Gunakan hanya untuk server milik Anda atau yang Anda berizin untuk mengetesnya.</footer>
+<script src="/assets/js/app.js"></script><script src="/assets/js/charts.js"></script><script src="/assets/js/dashboard.js"></script></body></html>

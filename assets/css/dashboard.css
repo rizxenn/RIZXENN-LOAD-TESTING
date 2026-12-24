@@ -1,0 +1,4 @@
+ .grid{display:grid;grid-template-columns:minmax(320px,5fr) minmax(0,7fr);gap:22px;align-items:start}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.45}.check input{width:auto;margin-top:3px}.actions{display:flex;gap:12px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stats div{background:#0a1426;border:1px solid #1e2c49;border-radius:16px;padding:15px}.stats span{display:block;color:#8ea3c7;font-size:13px}.stats strong{font-size:24px}
+canvas{width:100%;height:auto;background:#070d1a;border:1px solid #1e2c49;border-radius:16px}

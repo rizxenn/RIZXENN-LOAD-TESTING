@@ -1,0 +1,2 @@
+@media(max-width:820px){.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:14px}nav{gap:13px;font-size:14px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.container{padding-top:28px}.brand span{display:none}}

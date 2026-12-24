@@ -1,0 +1,13 @@
+{
+  "name": "rizxenn-load-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real Load - load testing untuk mengetes ketahanan server milik sendiri",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/health.js && node --check api/start-test.js && node --check api/stop-test.js && node --check api/test-status.js && node --check api/history.js && node --check lib/load-engine.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

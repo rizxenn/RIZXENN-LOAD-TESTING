@@ -1,0 +1,14 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings — RIZXENN Load Testing</title><link rel="icon" href="/assets/images/logo.svg">
+<link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/dashboard.css"><link rel="stylesheet" href="/assets/css/responsive.css"></head>
+<body><header class="topbar"><a class="brand" href="/"><img src="/assets/images/logo.svg" alt=""><span>RIZXENN <small>LOAD TESTING</small></span></a>
+<nav><a href="/">Dashboard</a><a href="/history">History</a><a href="/settings">Settings</a></nav></header><main class="container">
+<section class="hero compact"><p class="eyebrow">SETTINGS</p><h1>Pengaturan default</h1><p class="muted">Disimpan di browser ini dan dipakai saat membuka dashboard.</p></section>
+<form id="settings-form" class="card narrow">
+<label>URL target default<input id="defaultTargetUrl" type="url" placeholder="https://server-anda.example/health"></label>
+<div class="row"><label>Concurrency<input id="defaultConcurrency" type="number" min="1" max="50"></label>
+<label>Durasi (detik)<input id="defaultDurationSeconds" type="number" min="1" max="60"></label></div>
+<label>Request / detik<input id="defaultRequestsPerSecond" type="number" min="1" max="100"></label>
+<button type="submit">Simpan</button><p id="settings-message" class="message"></p>
+<p class="muted">Batas keamanan server: concurrency maks. 50, durasi maks. 60 detik, 100 req/detik, 5.000 request per tes.</p></form></main><footer>Gunakan hanya untuk server milik Anda atau yang Anda berizin untuk mengetesnya.</footer>
+<script src="/assets/js/app.js"></script><script src="/assets/js/settings.js"></script></body></html>
