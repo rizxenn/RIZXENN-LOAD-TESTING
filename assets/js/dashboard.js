@@ -70,11 +70,17 @@ $('test-form').addEventListener('submit', async (event) => {
       test.elapsedSeconds = Number(((Date.now() - startedAt) / 1000).toFixed(2));
       test.successRate = test.totalRequests ? Number(((test.successfulRequests / test.totalRequests) * 100).toFixed(2)) : 0;
       test.requestsPerSecond = Number((test.totalRequests / Math.max(0.001, test.elapsedSeconds)).toFixed(2));
+      let minLatency = 0; let maxLatency = 0; let sumLatency = 0;
+      for (const value of latencies) {
+        if (!minLatency || value < minLatency) minLatency = value;
+        if (value > maxLatency) maxLatency = value;
+        sumLatency += value;
+      }
       test.latencyMs = {
-        min: latencies.length ? Math.round(Math.min(...latencies)) : 0,
-        avg: latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : 0,
+        min: Math.round(minLatency),
+        avg: latencies.length ? Math.round(sumLatency / latencies.length) : 0,
         p50: percentile(latencies, 50), p95: percentile(latencies, 95), p99: percentile(latencies, 99),
-        max: latencies.length ? Math.round(Math.max(...latencies)) : 0,
+        max: Math.round(maxLatency),
       };
       render(test);
       if (test.totalRequests >= 100000) break;
