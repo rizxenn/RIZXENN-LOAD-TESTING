@@ -77,7 +77,7 @@ $('test-form').addEventListener('submit', async (event) => {
         max: latencies.length ? Math.round(Math.max(...latencies)) : 0,
       };
       render(test);
-      if (test.totalRequests >= 5000) break;
+      if (test.totalRequests >= 100000) break;
     }
     test.status = stopRequested ? 'stopped' : 'completed';
   } catch (error) {
