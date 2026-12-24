@@ -30,8 +30,12 @@ python3 rps_monitor.py
 
 Lalu buka http://127.0.0.1:8765
 
-Mode: konstan, stress bertahap, spike, endurance. Metode GET/HEAD.
-Laporan tersedia sebagai HTML dan JSON dari dashboard.
+Mode: konstan, stress bertahap, spike, endurance. Metode GET/HEAD/POST/PUT/DELETE/PATCH/OPTIONS.
+Fitur advanced: koneksi baru tiap request, multi-path, cache-bust, rotasi User-Agent,
+HTTP/1.0, body + padding, header kustom, mode FLOOD, dan preset NUCLEAR.
+Laporan tersedia sebagai HTML dan JSON dari dashboard. Tekan ESC untuk emergency stop.
 
-Catatan: `rps_monitor.py` belum memiliki batas atas RPS/worker/durasi,
-jadi jalankan hanya secara lokal dan hanya ke target yang berizin.
+Catatan: `rps_monitor.py` (Brutal Edition) belum memiliki batas atas RPS/worker/durasi/body,
+dan header kustom ikut tercetak di laporan. Jalankan hanya secara lokal,
+hanya ke server milik sendiri atau yang berizin, dan jangan bagikan laporan
+yang berisi header rahasia.
